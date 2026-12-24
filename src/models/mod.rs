@@ -1,3 +1,5 @@
+mod product;
 mod user;
 
-pub use user::{User, UserFactory};
+pub use product::Product;
+pub use user::User;
