@@ -26,6 +26,12 @@ export default function Index({ products }: { products: Product[] }) {
                 >
                     Tambah Produk
                 </Link>
+                <button
+                    onClick={() => router.post("/logout")}
+                    className="text-gray-600"
+                >
+                    Keluar
+                </button>
             </div>
 
             <table className="w-full border text-left">

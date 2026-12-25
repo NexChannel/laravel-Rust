@@ -6,7 +6,7 @@ use laravel::validation::Valid;
 use crate::models::Product;
 
 #[laravel::input(fills = Product)]
-#[validate(anyone)]
+#[validate(authenticated)]
 pub struct StoreProduct {
     #[validate(required, max_length(255))]
     pub name: String,
@@ -20,7 +20,7 @@ pub struct StoreProduct {
 }
 
 #[laravel::input(fills = Product)]
-#[validate(anyone)]
+#[validate(authenticated)]
 pub struct EditProduct {
     #[validate(required, max_length(255))]
     pub name: String,
@@ -30,7 +30,7 @@ pub struct EditProduct {
     pub stock: i64,
     pub description: Option<String>,
 }
-
+#[laravel::auth::page(home)]
 pub async fn index() -> laravel::Result<Page> {
     let products = Product::query()
         .order_by(Product::created_at.desc())
